@@ -1,0 +1,16 @@
+{
+  "mode": "normal",
+  "startingBalance": 2500,
+  "maintenanceMode": false,
+  "dailyBonus": 250,
+  "jackpotSeed": 5000,
+  "announcements": true,
+  "reducedMotion": false,
+  "enabledGames": {
+    "slots": true,
+    "roulette": true,
+    "blackjack": true,
+    "dice": true,
+    "hilo": true
+  }
+}

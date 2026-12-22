@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Private Control — Noir & Velvet</title>
+  <style>
+    :root{color-scheme:dark;--gold:#c9a86a;--ink:#090b12;--panel:#141723;--red:#9f302f}
+    *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#252035,#090b12 55%);color:#eee8dc;font-family:Arial,sans-serif;min-height:100vh}
+    .gate,.panel{width:min(760px,calc(100% - 32px));margin:9vh auto}.gate{max-width:430px;text-align:center;border:1px solid #ffffff18;background:#10131de8;padding:38px}.gate h1,.panel h1{font-family:Georgia,serif;font-weight:500}.gate h1{font-size:34px}.gate p,.panel .notice{color:#999da9;font-size:12px;line-height:1.6}
+    input{width:100%;height:48px;border:1px solid #ffffff25;background:#090b12;color:white;padding:0 15px;margin:12px 0}.gate button,.mode button{height:46px;border:0;background:var(--gold);color:#15130e;font-weight:bold;letter-spacing:1px;cursor:pointer}.gate button{width:100%}.error{color:#d66!important}.panel{display:none}.panel-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff18;padding-bottom:18px}.panel-head a{color:#999da9;text-decoration:none;font-size:12px}
+    .notice{border-left:2px solid var(--gold);padding:10px 15px;background:#ffffff08}.modes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}.mode{border:1px solid #ffffff18;background:var(--panel);padding:18px}.mode h2{font-family:Georgia,serif;font-weight:500;font-size:24px;margin:0 0 6px}.mode p{height:42px;color:#999da9;font-size:12px}.mode button{width:100%;background:#252a38;color:white}.mode.active{border-color:var(--gold)}.mode.active button{background:var(--gold);color:#15130e}.status{margin-top:22px;border:1px solid #ffffff18;padding:15px;display:flex;justify-content:space-between;font-size:12px}.status strong{color:var(--gold)}
+    @media(max-width:650px){.modes{grid-template-columns:1fr}.mode p{height:auto}.panel-head{align-items:flex-start;gap:10px}}
+    body{background:radial-gradient(circle at 18% 12%,rgba(201,168,106,.12),transparent 28rem),radial-gradient(circle at 85% 85%,rgba(52,87,94,.16),transparent 30rem),#090b12}
+    .gate,.panel{border-radius:24px}.gate{box-shadow:0 30px 90px #000;background:rgba(16,19,29,.94);backdrop-filter:blur(18px)}
+    .gate input,.admin-grid input[type="number"]{border-radius:12px}.gate button,#saveConfig{border-radius:12px;box-shadow:0 12px 30px rgba(201,168,106,.18);transition:.2s}.gate button:hover,#saveConfig:hover{transform:translateY(-2px);filter:brightness(1.06)}
+    .panel{background:rgba(9,11,18,.72);padding:28px}.panel-head{border-radius:16px 16px 0 0}.notice{border-radius:12px}.modes{gap:16px}.mode{border-radius:16px;box-shadow:0 16px 35px rgba(0,0,0,.22);transition:.22s}.mode:hover{transform:translateY(-4px);border-color:#c9a86a55}.mode button{border-radius:10px}.mode p{height:48px}
+    .admin-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}.admin-grid label{color:#999da9;font-size:11px}.admin-grid input[type="number"]{margin-top:8px}.control-title{font-size:11px;color:#999da9}.check{display:block;color:#eee8dc!important;margin:7px 0}.check input,.toggles input{accent-color:#c9a86a;width:auto;height:auto;margin:0 7px 0 0}.toggles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:18px;padding:14px;border:1px solid #ffffff18;border-radius:14px;font-size:12px}.status{border-radius:14px}
+    #saveConfig{height:50px!important}
+    @media(max-width:650px){.admin-grid,.toggles{grid-template-columns:1fr}.panel{padding:16px}.gate,.panel{margin:4vh auto}}
+  </style>
+</head>
+<body>
+  <section class="gate" id="gate">
+    <p>NOIR &amp; VELVET · LOCAL CONTROL</p>
+    <h1>Private entrance</h1>
+    <p>This local demo uses server sessions, origin checks, CSRF protection, and login throttling. For internet use, place it behind HTTPS and a production identity provider.</p>
+    <input id="password" type="password" placeholder="Passphrase" autocomplete="off">
+    <button id="enter">ENTER</button>
+    <p class="error" id="error"></p>
+  </section>
+
+  <section class="panel" id="panel">
+    <div class="panel-head"><div><p style="color:#c9a86a;font-size:9px;letter-spacing:3px">LOCAL DEMO CONTROL</p><h1>Outcome control</h1></div><a href="./index.html">← Back to the club</a></div>
+    <p class="notice">The selected mode is written to shared <b>admin.json</b>. Main pages poll it, so visitors connected to this server see the same mode.</p>
+    <div class="modes" id="modes">
+      <article class="mode" data-mode="normal"><h2>Natural</h2><p>Return to normal random outcomes.</p><button>ACTIVATE</button></article>
+      <article class="mode" data-mode="lucky"><h2>Favorable</h2><p>Bias demo rounds toward wins across the games.</p><button>ACTIVATE</button></article>
+      <article class="mode" data-mode="unlucky"><h2>Unfavorable</h2><p>Bias demo rounds toward losses across the games.</p><button>ACTIVATE</button></article>
+    </div>
+    <div class="admin-grid">
+      <label>Starting virtual balance
+        <input id="startingBalance" type="number" min="0" max="100000" value="2500">
+      </label>
+      <label>Daily bonus
+        <input id="dailyBonus" type="number" min="0" max="10000" value="250">
+      </label>
+      <label>Community jackpot seed
+        <input id="jackpotSeed" type="number" min="0" max="1000000" value="5000">
+      </label>
+      <div>
+        <p class="control-title">Enabled games</p>
+        <label class="check"><input type="checkbox" name="game" value="slots" checked> Slots</label>
+        <label class="check"><input type="checkbox" name="game" value="roulette" checked> Roulette</label>
+        <label class="check"><input type="checkbox" name="game" value="blackjack" checked> Blackjack</label>
+        <label class="check"><input type="checkbox" name="game" value="dice" checked> Dice</label>
+        <label class="check"><input type="checkbox" name="game" value="hilo" checked> Hi-Lo</label>
+      </div>
+    </div>
+    <div class="toggles">
+      <label><input id="maintenanceMode" type="checkbox"> Maintenance mode</label>
+      <label><input id="announcements" type="checkbox" checked> Lobby announcements</label>
+      <label><input id="reducedMotion" type="checkbox"> Reduced motion</label>
+    </div>
+    <button id="saveConfig" style="width:100%;height:46px;border:0;background:#c9a86a;color:#15130e;font-weight:bold;margin-top:18px">SAVE SHARED CONFIG</button>
+    <p id="adminMessage" style="color:#999da9;font-size:12px"></p>
+    <div class="status"><span>Active shared server mode</span><strong id="activeMode">Natural</strong></div>
+  </section>
+
+  <script>
+    let csrfToken = '';
+    const gate = document.getElementById('gate');
+    const panel = document.getElementById('panel');
+    document.getElementById('enter').addEventListener('click', enter);
+    document.getElementById('password').addEventListener('keydown', e => { if (e.key === 'Enter') enter(); });
+    async function enter() {
+      const password = document.getElementById('password').value;
+      document.getElementById('error').textContent = '';
+      try {
+        const response = await fetch('/api/admin/login', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify({password})
+        });
+        if (!response.ok) {
+          const data = await response.json().catch(() => ({}));
+          throw new Error(data.error || 'Incorrect passphrase.');
+        }
+        csrfToken = (await response.json()).csrf || '';
+        const session = await fetch('/api/admin/session', {cache:'no-store'});
+        if (!(await session.json()).authenticated) throw new Error('Session authentication failed.');
+        gate.style.display = 'none';
+        panel.style.display = 'block';
+        await refresh();
+      } catch (error) {
+        document.getElementById('error').textContent = error.message;
+      }
+    }
+    async function refresh() {
+      let mode = 'normal';
+      try {
+        const response = await fetch('/admin.json', {cache: 'no-store'});
+        if (response.ok) {
+          const config = await response.json();
+          mode = config.mode || 'normal';
+          document.getElementById('startingBalance').value = config.startingBalance ?? 2500;
+          document.getElementById('dailyBonus').value = config.dailyBonus ?? 250;
+          document.getElementById('jackpotSeed').value = config.jackpotSeed ?? 5000;
+          document.getElementById('maintenanceMode').checked = Boolean(config.maintenanceMode);
+          document.getElementById('announcements').checked = config.announcements !== false;
+          document.getElementById('reducedMotion').checked = Boolean(config.reducedMotion);
+          document.querySelectorAll('[name="game"]').forEach(input => input.checked = config.enabledGames?.[input.value] !== false);
+        }
+      } catch (_) {}
+      document.querySelectorAll('.mode').forEach(el => el.classList.toggle('active', el.dataset.mode === mode));
+      selectedMode = mode;
+      document.getElementById('activeMode').textContent = mode === 'lucky' ? 'Favorable' : mode === 'unlucky' ? 'Unfavorable' : 'Natural';
+    }
+    let selectedMode = 'normal';
+    document.querySelectorAll('.mode button').forEach(button => button.addEventListener('click', () => {
+      selectedMode = button.closest('.mode').dataset.mode;
+      document.querySelectorAll('.mode').forEach(el => el.classList.toggle('active', el.dataset.mode === selectedMode));
+    }));
+    document.getElementById('saveConfig').addEventListener('click', async () => {
+      const enabledGames = {};
+      document.querySelectorAll('[name="game"]').forEach(input => enabledGames[input.value] = input.checked);
+      const response = await fetch('/api/admin/config', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'X-CSRF-Token': csrfToken},
+        body: JSON.stringify({
+          mode: selectedMode,
+          startingBalance: Number(document.getElementById('startingBalance').value),
+          dailyBonus: Number(document.getElementById('dailyBonus').value),
+          jackpotSeed: Number(document.getElementById('jackpotSeed').value),
+          maintenanceMode: document.getElementById('maintenanceMode').checked,
+          announcements: document.getElementById('announcements').checked,
+          reducedMotion: document.getElementById('reducedMotion').checked,
+          enabledGames
+        })
+      });
+      document.getElementById('adminMessage').textContent = response.ok ? 'Shared configuration saved.' : 'Unable to save configuration.';
+      if (response.ok) await refresh();
+    });
+  </script>
+</body>
+</html>

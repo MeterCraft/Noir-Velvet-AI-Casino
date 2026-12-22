@@ -1,0 +1,7 @@
+{
+  "name": "noir-velvet-casino",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}

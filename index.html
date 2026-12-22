@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090b12">
+  <title>Noir & Velvet — Social Casino</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <button class="brand" data-view="lobby" aria-label="Go to lobby">
+        <span class="brand-mark">N<span>V</span></span>
+        <span class="brand-name">NOIR <i>&</i> VELVET</span>
+      </button>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="lobby"><span>⌂</span> Lobby</button>
+        <button class="nav-item" data-view="slots" data-game="slots"><span>♠</span> Slots</button>
+        <button class="nav-item" data-view="roulette" data-game="roulette"><span>◉</span> Roulette</button>
+        <button class="nav-item" data-view="blackjack" data-game="blackjack"><span>♦</span> Blackjack</button>
+        <button class="nav-item" data-view="dice" data-game="dice"><span>⬡</span> Dice</button>
+        <button class="nav-item" data-view="hilo" data-game="hilo"><span>▲</span> Hi-Lo</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="status-dot"></div>
+        <div><strong>Private Lounge</strong><small>Local play · no real money</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="mobile-menu" aria-label="Open menu">☰</button>
+        <div class="breadcrumb"><span>THE CLUB</span><b>/</b><strong id="viewTitle">Lobby</strong></div>
+        <div class="top-actions">
+          <button class="icon-button" id="soundButton" aria-label="Toggle sound">♪</button>
+          <button class="wallet" id="walletButton">
+            <span>VIRTUAL BALANCE</span>
+            <strong><small>₵</small><b id="balance">2,500</b></strong>
+          </button>
+          <button class="avatar" aria-label="Profile">NV</button>
+        </div>
+      </header>
+
+      <section id="lobbyView" class="view active">
+        <div class="lobby-hero">
+          <div>
+            <p class="eyebrow">MEMBERS' ENTRANCE</p>
+            <h1>Where chance<br><em>gets dressed up.</em></h1>
+            <p class="hero-copy">Four tables. One night. Play for the thrill with virtual coins only.</p>
+          </div>
+          <div class="hero-seal"><button class="diamond-entry" id="privateEntrance" type="button" aria-label="Private entrance">◆</button><small>EST.</small><strong>2026</strong></div>
+        </div>
+
+        <div id="lobbyAnnouncement" class="lobby-announcement" hidden><span>TONIGHT'S NOTICE</span><b id="announcementText">All tables are open. Play responsibly.</b></div>
+        <div id="maintenanceBanner" class="maintenance-banner" hidden>Maintenance mode — games are temporarily unavailable.</div>
+        <div class="club-promos">
+          <article class="promo jackpot"><small>CLUB JACKPOT</small><strong id="jackpotAmount">₵5,000</strong><span>Virtual community prize</span></article>
+          <article class="promo daily"><small>DAILY HOUSE CREDIT</small><strong id="dailyBonusAmount">₵250</strong><button id="claimDaily" type="button">CLAIM</button></article>
+        </div>
+        <div class="section-heading"><div><p>TONIGHT'S FLOOR</p><h2>Choose your table</h2></div><span class="live-pill" id="gameCount">● 5 GAMES AVAILABLE</span></div>
+        <div class="game-grid">
+          <article class="game-card slots-card" data-open="slots" data-game="slots">
+            <div class="card-art"><div class="slot-mini"><i>7</i><i>◆</i><i>7</i></div></div>
+            <div class="card-copy"><div><small>SLOT MACHINE</small><h3>The Gilded Reel</h3></div><button>Enter <span>→</span></button></div>
+          </article>
+          <article class="game-card roulette-card" data-open="roulette" data-game="roulette">
+            <div class="card-art"><div class="roulette-mini"><span></span></div></div>
+            <div class="card-copy"><div><small>EUROPEAN ROULETTE</small><h3>The Red Room</h3></div><button>Enter <span>→</span></button></div>
+          </article>
+          <article class="game-card blackjack-card" data-open="blackjack" data-game="blackjack">
+            <div class="card-art"><div class="cards-mini"><i>A<small>♠</small></i><i>K<small>♥</small></i></div></div>
+            <div class="card-copy"><div><small>TABLE CARD GAME</small><h3>Twenty-One</h3></div><button>Enter <span>→</span></button></div>
+          </article>
+          <article class="game-card dice-card" data-open="dice" data-game="dice">
+            <div class="card-art"><div class="dice-mini">⚄</div></div>
+            <div class="card-copy"><div><small>OVER / UNDER</small><h3>The Dice Salon</h3></div><button>Enter <span>→</span></button></div>
+          </article>
+          <article class="game-card hilo-card" data-open="hilo" data-game="hilo">
+            <div class="card-art"><div class="hilo-mini"><i>A</i><span>▼ ▲</span></div></div>
+            <div class="card-copy"><div><small>CARD HIGHER / LOWER</small><h3>The High Road</h3></div><button>Enter <span>→</span></button></div>
+          </article>
+        </div>
+
+        <div class="lobby-bottom">
+          <div class="statement"><span>“</span><p>Fortune favors the patient.<br><em>And the beautifully dressed.</em></p></div>
+          <div class="session-panel"><small>THIS SESSION</small><div><span>Rounds played</span><strong id="roundCount">0</strong></div><div><span>Best win</span><strong id="bestWin">₵0</strong></div></div>
+        </div>
+      </section>
+
+      <section id="slotsView" class="view game-view">
+        <div class="game-header"><div><p class="eyebrow">SLOT MACHINE</p><h1>The Gilded Reel</h1></div><button class="back-button" data-view="lobby">← Lobby</button></div>
+        <div class="machine-layout">
+          <div class="machine">
+            <div class="machine-top">NOIR & VELVET <span>◆</span> GILD</div>
+            <div class="reels" id="slotsReels"><div>7</div><div>◆</div><div>♠</div></div>
+            <div class="payline">◆ PAYLINE ◆</div>
+            <div class="machine-status" id="slotsStatus">Place your bet and spin.</div>
+          </div>
+          <aside class="game-controls">
+            <p>BET</p>
+            <div class="bet-control"><button data-bet-step="-">−</button><strong id="slotsBet">25</strong><button data-bet-step="+">+</button></div>
+            <button class="primary-button" id="spinButton">SPIN <span>↻</span></button>
+            <div class="paytable"><p>PAYOUTS</p><div><span>7 7 7</span><b>×20</b></div><div><span>◆ ◆ ◆</span><b>×10</b></div><div><span>Any 2 match</span><b>×2</b></div></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="rouletteView" class="view game-view">
+        <div class="game-header"><div><p class="eyebrow">EUROPEAN ROULETTE</p><h1>The Red Room</h1></div><button class="back-button" data-view="lobby">← Lobby</button></div>
+        <div class="roulette-layout">
+          <div class="roulette-wheel-wrap">
+            <div class="roulette-wheel" id="rouletteWheel"><div class="wheel-center">NV</div></div>
+            <div class="roulette-ball" id="rouletteBall"></div>
+            <div class="roulette-result" id="rouletteResult">Place a wager</div>
+          </div>
+          <aside class="roulette-panel">
+            <p>CHOOSE A WAGER</p>
+            <div class="roulette-options">
+              <button data-roulette="red" class="red">RED <small>×2</small></button>
+              <button data-roulette="black" class="black">BLACK <small>×2</small></button>
+              <button data-roulette="even">EVEN <small>×2</small></button>
+              <button data-roulette="odd">ODD <small>×2</small></button>
+            </div>
+            <div class="number-grid" id="numberGrid"></div>
+            <div class="bet-control roulette-bet"><button data-roulette-bet="-">−</button><strong id="rouletteBet">25</strong><button data-roulette-bet="+">+</button></div>
+            <button class="primary-button" id="spinRoulette">SPIN WHEEL</button>
+          </aside>
+        </div>
+      </section>
+
+      <section id="blackjackView" class="view game-view">
+        <div class="game-header"><div><p class="eyebrow">TABLE CARD GAME</p><h1>Twenty-One</h1></div><button class="back-button" data-view="lobby">← Lobby</button></div>
+        <div class="bj-table">
+          <div class="bj-hand"><p>DEALER <b id="dealerScore">0</b></p><div class="cards" id="dealerCards"></div></div>
+          <div class="bj-divider"><span>●</span><i>BLACKJACK PAYS 3 : 2</i><span>●</span></div>
+          <div class="bj-hand"><p>YOUR HAND <b id="playerScore">0</b></p><div class="cards" id="playerCards"></div></div>
+          <div class="bj-message" id="bjMessage">Place a bet to begin.</div>
+          <div class="bj-controls">
+            <div class="bet-control"><button data-bj-bet="-">−</button><strong id="bjBet">25</strong><button data-bj-bet="+">+</button></div>
+            <button class="primary-button" id="dealButton">DEAL</button>
+            <button class="table-button" id="hitButton" disabled>HIT</button>
+            <button class="table-button" id="standButton" disabled>STAND</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="diceView" class="view game-view">
+        <div class="game-header"><div><p class="eyebrow">OVER / UNDER</p><h1>The Dice Salon</h1></div><button class="back-button" data-view="lobby">← Lobby</button></div>
+        <div class="dice-layout">
+          <div class="dice-stage">
+            <div class="dice-box"><div class="die" id="dieOne">⚄</div><div class="die" id="dieTwo">⚃</div></div>
+            <div class="dice-total" id="diceTotal">Choose a side</div>
+          </div>
+          <aside class="game-controls">
+            <p>PREDICT THE TOTAL</p>
+            <div class="dice-options"><button data-dice="under">UNDER 7 <small>×2</small></button><button data-dice="over">OVER 7 <small>×2</small></button></div>
+            <p>BET</p>
+            <div class="bet-control"><button data-dice-bet="-">−</button><strong id="diceBet">25</strong><button data-dice-bet="+">+</button></div>
+            <button class="primary-button" id="rollButton">ROLL DICE</button>
+            <div class="dice-note">7 is a push. Tie returns the bet.</div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="hiloView" class="view game-view">
+        <div class="game-header"><div><p class="eyebrow">CARD HIGHER / LOWER</p><h1>The High Road</h1></div><button class="back-button" data-view="lobby">← Lobby</button></div>
+        <div class="hilo-layout">
+          <div class="hilo-stage">
+            <p>CURRENT CARD</p><div class="hilo-card-large" id="hiloCurrent">Q ♠</div>
+            <p id="hiloStatus">Guess whether the next card will be higher or lower.</p>
+          </div>
+          <aside class="game-controls">
+            <p>PREDICT THE NEXT CARD</p>
+            <div class="dice-options"><button data-hilo="higher">HIGHER <small>×2</small></button><button data-hilo="lower">LOWER <small>×2</small></button></div>
+            <p>BET</p>
+            <div class="bet-control"><button data-hilo-bet="-">−</button><strong id="hiloBet">25</strong><button data-hilo-bet="+">+</button></div>
+            <button class="primary-button" id="hiloButton">DRAW CARD</button>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
